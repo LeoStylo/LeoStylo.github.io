@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Pago - Leo Stylo</title>
+    <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="confirmation-header">
+            <h1>Confirmar pago</h1>
+            <p>Sube la captura de tu comprobante de pago</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="confirmation-content">
+            <!-- Left Section -->
+            <div class="left-section">
+                <h2>Comprobante de pago</h2>
+
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">📸</div>
+                        <p class="upload-text">Haz clic o arrastra una imagen aquí</p>
+                        <p class="upload-subtext">JPG, PNG (máx. 5MB)</p>
+                    </div>
+                    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                </div>
+
+                <!-- Image Preview -->
+                <div id="imagePreview" class="image-preview" style="display: none;">
+                    <img id="previewImg" src="" alt="Preview">
+                    <button id="removeImage" class="btn-remove">✕ Cambiar imagen</button>
+                </div>
+
+                <!-- WhatsApp Button -->
+                <button id="btnSendWhatsApp" class="btn-whatsapp" style="display: none;">
+                    📱 Enviar por WhatsApp
+                </button>
+            </div>
+
+            <!-- Right Section -->
+            <div class="right-section">
+                <div class="summary-box">
+                    <h3>Resumen de la cita</h3>
+
+                    <div class="summary-date">
+                        <div class="summary-date-time" id="summaryDate">-</div>
+                        <div class="summary-date-time-meta" id="summaryTime">-</div>
+                    </div>
+
+                    <div class="service-summary">
+                        <div class="service-name" id="serviceName">-</div>
+                        <div class="service-desc" id="serviceDesc">-</div>
+                    </div>
+
+                    <div class="pricing-row">
+                        <span class="pricing-label">Subtotal</span>
+                        <span class="pricing-value" id="subtotal">S/ 0.00</span>
+                    </div>
+
+                    <div class="pricing-row">
+                        <span class="pricing-label">Impuestos</span>
+                        <span class="pricing-value">S/ 0.00</span>
+                    </div>
+
+                    <div class="pricing-row total">
+                        <span class="pricing-label">Total</span>
+                        <span class="pricing-value" id="total">S/ 0.00</span>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-label">Teléfono:</span>
+                            <span class="contact-value" id="contactPhone">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/confirmacion.js"></script>
+</body>
+</html>

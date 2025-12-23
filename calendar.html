@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - Leo Stylo</title>
+    <link rel="stylesheet" href="css/calendar.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="app-header">
+            <h1>LeoStylo</h1>
+            <button class="menu-btn">☰</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="calendar-wrapper">
+            <!-- Calendar Section -->
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button class="nav-btn" id="prevMonth">←</button>
+                    <h2 id="monthYear">Mes</h2>
+                    <button class="nav-btn" id="nextMonth">→</button>
+                </div>
+
+                <div class="weekdays">
+                    <div class="weekday">lun</div>
+                    <div class="weekday">mar</div>
+                    <div class="weekday">mié</div>
+                    <div class="weekday">jue</div>
+                    <div class="weekday">vie</div>
+                    <div class="weekday">sáb</div>
+                    <div class="weekday">dom</div>
+                </div>
+
+                <div class="calendar-days" id="calendarDays"></div>
+
+                <p class="hours-info">Las horas se muestran en EST.</p>
+            </div>
+
+            <!-- Right Section -->
+            <div class="right-section">
+                <!-- Summary Section -->
+                <div class="summary-section">
+                    <h3>Resumen de la cita</h3>
+                    <p class="available-date" id="availableDate">Selecciona una fecha</p>
+                    <div id="serviceCard"></div>
+                </div>
+
+                <!-- Hours Section -->
+                <div class="hours-section" id="hoursSection">
+                    <p class="selected-date-display" id="selectedDateDisplay"></p>
+                    
+                    <div id="noAvailability" class="no-availability" style="display:none;">
+                        No hay disponibilidad para esta fecha.
+                    </div>
+
+                    <div id="timeSlotsContainer"></div>
+
+                    <p class="waitlist-message">¿No encuentras tu opción preferida?</p>
+                    <button class="btn-waitlist" id="btnWaitlist">Apúntate a la lista de espera</button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons" id="actionButtons">
+                    <button class="btn-next" id="btnNext">Continuar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/calendar.js"></script>
+</body>
+</html>

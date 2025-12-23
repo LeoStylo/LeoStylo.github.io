@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso de Pago - Leo Stylo</title>
+    <link rel="stylesheet" href="css/pago.css">
+    <style>
+        .yape-phone-section {
+            margin: 16px 0;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .yape-phone-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .yape-phone-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #741d82;
+            margin: 8px 0;
+            letter-spacing: 2px;
+        }
+        
+        .btn-copy-phone {
+            background: #741d82;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+        
+        .btn-copy-phone:hover {
+            background: #5a1665;
+            transform: translateY(-2px);
+        }
+        
+        .btn-download-qr {
+            background: #ffffff;
+            color: #741d82;
+            border: 2px solid #741d82;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 12px;
+            width: 100%;
+        }
+        
+        .btn-download-qr:hover {
+            background: #741d82;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .payment-warning {
+            display: flex;
+            gap: 12px;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0 20px 0;
+            align-items: flex-start;
+        }
+        
+        .warning-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .warning-content {
+            flex: 1;
+        }
+        
+        .warning-content strong {
+            color: #856404;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .warning-content p {
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="payment-header">
+            <h1>Proceso de pago</h1>
+        </div>
+
+        <!-- Tabs -->
+        <div class="payment-tabs">
+            <div class="tab active">Información de contacto</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="payment-content">
+            <!-- Left Section -->
+            <div class="left-section">
+                <h2>Información de contacto</h2>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <div class="country-select">
+                        🇵🇪 +51 <span style="margin-left: 8px;">▼</span>
+                    </div>
+                    <input type="tel" class="form-input" placeholder="Número de teléfono">
+                    <p class="disclaimer">
+                        Al proporcionar tu número de teléfono, aceptas recibir mensajes informativos sobre tu reserva, confirmaciones y actualizaciones de tu cita directamente en tu dispositivo móvil.
+                    </p>
+                </div>
+
+                <!-- Name and Last Name -->
+                <div class="form-row">
+                    <input type="text" class="form-input" placeholder="Nombre">
+                    <input type="text" class="form-input" placeholder="Apellido">
+                </div>
+
+                <!-- Yape QR Section -->
+                <div class="form-section-title">Método de pago</div>
+                
+                <!-- Payment Warning -->
+                <div class="payment-warning">
+                    <div class="warning-icon">⚠️</div>
+                    <div class="warning-content">
+                        <strong>Pago obligatorio para confirmar tu reserva</strong>
+                        <p>Debes realizar el pago completo del servicio por Yape para proceder con tu reserva. Sin el comprobante de pago, tu cita no será confirmada.</p>
+                    </div>
+                </div>
+                
+                <div class="yape-qr-section">
+                    <h3>Pagar con Yape</h3>
+                    
+                    <!-- Phone Number to Copy -->
+                    <div class="yape-phone-section">
+                        <div class="yape-phone-label">Número de Yape:</div>
+                        <div class="yape-phone-number">920 735 695</div>
+                        <button class="btn-copy-phone" id="btnCopyPhone" onclick="copiarNumero()">
+                            📋 Copiar número
+                        </button>
+                    </div>
+                    
+                    <!-- QR Image -->
+                    <div class="qr-image" id="qrContainer">
+                        <img src="img/leostylo.jpg" alt="Yape QR" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;" crossorigin="anonymous">
+                    </div>
+
+                    <p class="yape-text">Escanea este código QR con tu app de Yape</p>
+                    <p class="yape-amount" id="amountDisplay"></p>
+
+                    <button class="btn-download-qr" onclick="descargarQR()">
+                        ⬇️ Descargar código QR
+                    </button>
+
+                    <input type="file" id="qrUpload" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Right Section -->
+            <div class="right-section">
+                <div class="summary-box">
+                    <h3>Resumen de la cita</h3>
+
+                    <div class="summary-date">
+                        <div class="summary-date-time" id="summaryDate"></div>
+                        <div class="summary-date-time-meta" id="summaryTime"></div>
+                    </div>
+
+                    <div class="service-summary">
+                        <div class="service-name" id="serviceName"></div>
+                        <div class="service-desc" id="serviceDesc"></div>
+                    </div>
+
+                    <div class="pricing-row">
+                        <span class="pricing-label">Subtotal</span>
+                        <span class="pricing-value" id="subtotal"></span>
+                    </div>
+
+                    <div class="pricing-row">
+                        <span class="pricing-label">Impuestos</span>
+                        <span class="pricing-value">S/ 0.00</span>
+                    </div>
+
+                    <div class="pricing-row total">
+                        <span class="pricing-label">Total</span>
+                        <span class="pricing-value" id="total"></span>
+                    </div>
+
+                    <div class="payment-info">
+                        ✓ Completa los campos para la reserva de tu cita
+                    </div>
+
+                    <button class="btn-confirm">Completar reserva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/pago.js"></script>
+</body>
+</html>
